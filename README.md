@@ -1,11 +1,36 @@
+# Estruturador de Dados
 
-  # Intelligent Data Organization Interface
+Protótipo de interface para organização, visualização e acompanhamento de dados, desenvolvido com React e TypeScript.
 
-  This is a code bundle for Intelligent Data Organization Interface. The original project is available at https://www.figma.com/design/hTPiPpENn4cHq0tvdqdnkc/Intelligent-Data-Organization-Interface.
+## Módulos de interface
+- Dashboard e indicadores.
+- Dados e arquivos.
+- Relatórios e configurações.
+- Interface de assistente de IA.
 
-  ## Running the code
+Esses módulos representam o escopo visual encontrado no código. A presença da interface de assistente não significa que exista uma integração com um modelo de IA ou um serviço remoto.
 
-  Run `npm i` to install the dependencies.
+## Tecnologias
+React, TypeScript, Vite, Radix UI e Recharts.
 
-  Run `npm run dev` to start the development server.
-  
+## Executar
+```sh
+npm install
+npm run dev
+```
+
+Para gerar a build: `npm run build`.
+
+## Organização
+- `src/app/App.tsx`: aplicação.
+- `src/app/components/`: módulos e componentes.
+- `guidelines/`: orientações do projeto.
+- `ATTRIBUTIONS.md`: créditos de terceiros.
+
+## Origem do design
+[Protótipo original no Figma](https://www.figma.com/design/hTPiPpENn4cHq0tvdqdnkc/Intelligent-Data-Organization-Interface).
+
+## Roadmap
+Validar persistência, importação de dados, integração real de serviços e testes antes de utilizar com informações de clientes.
+
+**Autor:** Diogo Alessandro de Paula.
