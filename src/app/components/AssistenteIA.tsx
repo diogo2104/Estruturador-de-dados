@@ -38,10 +38,10 @@ export default function AssistenteIA({ isOpen, onToggle }: AssistenteIAProps) {
 
       {/* Painel do Assistente */}
       <aside
-        inert={!isOpen}
+        hidden={!isOpen}
         aria-hidden={!isOpen}
         className={`fixed lg:fixed top-0 lg:top-auto right-0 bottom-0 w-full sm:w-96 lg:w-80 bg-gradient-to-b from-[#0d1425] to-[#0a0e1a] border-l border-cyan-500/20 z-30 transition-transform duration-300 flex flex-col ${
-          isOpen ? "translate-x-0" : "translate-x-full"
+          isOpen ? "translate-x-0" : "hidden"
         }`}
         style={{ top: 'var(--header-height, 73px)' }}
       >

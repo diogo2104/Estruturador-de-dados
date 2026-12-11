@@ -77,7 +77,7 @@ export default function Arquivos() {
                 <FileText className="w-5 h-5" />
                 Enviar PDF
               </button>
-              <button className="flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-emerald-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 rounded-lg font-medium transition-all shadow-lg shadow-emerald-500/20">
+              <button onClick={() => setNotice("Envio de arquivos ainda não implementado.")} className="flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-emerald-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 rounded-lg font-medium transition-all shadow-lg shadow-emerald-500/20">
                 <FileSpreadsheet className="w-5 h-5" />
                 Enviar Excel
               </button>
