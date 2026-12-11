@@ -1,8 +1,10 @@
 import { useState } from "react";
-import { Upload, FileText, FileSpreadsheet, Trash2, Download, Eye, Filter, Search } from "lucide-react";
+import { Upload, FileText, FileSpreadsheet, Trash2, Download, Eye, Search } from "lucide-react";
 
 export default function Arquivos() {
   const [dragActive, setDragActive] = useState(false);
+  const [query, setQuery] = useState('');
+  const [notice, setNotice] = useState('');
 
   const files = [
     { id: 1, name: "vendas_marco.pdf", type: "PDF", size: "2.4 MB", date: "10/03/2026 14:30", status: "Processado", records: 127 },
@@ -12,6 +14,8 @@ export default function Arquivos() {
     { id: 5, name: "fornecedores.pdf", type: "PDF", size: "1.5 MB", date: "05/03/2026 08:00", status: "Processado", records: 67 },
     { id: 6, name: "inventario_loja.xlsx", type: "Excel", size: "2.1 MB", date: "03/03/2026 13:30", status: "Processado", records: 234 },
   ];
+
+  const visibleFiles = files.filter(file => file.name.toLocaleLowerCase('pt-BR').includes(query.trim().toLocaleLowerCase('pt-BR')));
 
   const handleDrag = (e: React.DragEvent) => {
     e.preventDefault();
@@ -27,8 +31,7 @@ export default function Arquivos() {
     e.preventDefault();
     e.stopPropagation();
     setDragActive(false);
-    // Aqui iria a lógica de upload
-    console.log("Arquivos soltos:", e.dataTransfer.files);
+    setNotice("Demonstração: nenhum arquivo foi lido ou enviado.");
   };
 
   return (
@@ -38,7 +41,7 @@ export default function Arquivos() {
         <h2 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400 mb-2">
           Upload de Arquivos
         </h2>
-        <p className="text-cyan-100/60">Envie PDFs e planilhas Excel - Ideal para supermercados, empresas, escritórios e qualquer tipo de negócio</p>
+        <p className="text-cyan-100/60">Demonstração visual com arquivos fictícios. Não envie informações reais.</p>
       </div>
 
       {/* Área de Upload */}
@@ -70,7 +73,7 @@ export default function Arquivos() {
             <p className="text-cyan-400/60 mb-6">ou</p>
             
             <div className="flex flex-wrap gap-4 justify-center">
-              <button className="flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 rounded-lg font-medium transition-all shadow-lg shadow-cyan-500/20">
+              <button onClick={() => setNotice("Envio de arquivos ainda não implementado.")} className="flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 rounded-lg font-medium transition-all shadow-lg shadow-cyan-500/20">
                 <FileText className="w-5 h-5" />
                 Enviar PDF
               </button>
@@ -80,11 +83,12 @@ export default function Arquivos() {
               </button>
             </div>
 
-            <p className="text-xs text-cyan-400/40 mt-6">Formatos aceitos: PDF, XLS, XLSX (Máx. 10MB)</p>
+            <p className="text-xs text-cyan-400/40 mt-6">Formatos previstos: PDF, XLS e XLSX. Upload não implementado.</p>
           </div>
         </div>
       </div>
 
+      {notice && <p role="status" className="text-sm text-cyan-200">{notice}</p>}
       {/* Lista de Arquivos */}
       <div className="relative group">
         <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/20 to-blue-600/20 rounded-xl blur-sm"></div>
@@ -92,7 +96,7 @@ export default function Arquivos() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div className="flex items-center gap-2">
               <FileText className="w-5 h-5 text-cyan-400" />
-              <h3 className="font-semibold text-cyan-100">Arquivos Enviados</h3>
+              <h3 className="font-semibold text-cyan-100">Arquivos de exemplo</h3>
             </div>
             
             <div className="flex flex-wrap gap-2">
@@ -100,14 +104,13 @@ export default function Arquivos() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-cyan-400/60" />
                 <input
                   type="text"
+                  aria-label="Buscar arquivos de exemplo"
+                  value={query}
+                  onChange={e => setQuery(e.target.value)}
                   placeholder="Buscar arquivos..."
                   className="w-full sm:w-64 bg-[#111827] border border-cyan-500/30 rounded-lg pl-10 pr-4 py-2 text-sm text-cyan-100 placeholder-cyan-400/40 focus:outline-none focus:border-cyan-400/50"
                 />
               </div>
-              <button className="flex items-center gap-2 px-4 py-2 bg-cyan-500/10 border border-cyan-500/30 rounded-lg text-sm text-cyan-400 hover:bg-cyan-500/20 transition-all">
-                <Filter className="w-4 h-4" />
-                <span className="hidden sm:inline">Filtrar</span>
-              </button>
             </div>
           </div>
 
@@ -125,7 +128,8 @@ export default function Arquivos() {
                 </tr>
               </thead>
               <tbody>
-                {files.map((file) => (
+                {visibleFiles.length === 0 && <tr><td colSpan={7} className="p-4 text-cyan-100">Nenhum arquivo encontrado.</td></tr>}
+                {visibleFiles.map((file) => (
                   <tr key={file.id} className="border-b border-cyan-500/10 hover:bg-cyan-500/5 transition-colors">
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-3">
@@ -162,13 +166,13 @@ export default function Arquivos() {
                     <td className="py-3 px-4 text-sm text-cyan-100/70">{file.records > 0 ? file.records : "-"}</td>
                     <td className="py-3 px-4">
                       <div className="flex items-center justify-end gap-2">
-                        <button className="p-2 hover:bg-cyan-500/10 rounded text-cyan-400 transition-colors" title="Visualizar">
+                        <button disabled className="opacity-50 cursor-not-allowed p-2 hover:bg-cyan-500/10 rounded text-cyan-400 transition-colors" title="Visualizar">
                           <Eye className="w-4 h-4" />
                         </button>
-                        <button className="p-2 hover:bg-cyan-500/10 rounded text-cyan-400 transition-colors" title="Download">
+                        <button disabled className="opacity-50 cursor-not-allowed p-2 hover:bg-cyan-500/10 rounded text-cyan-400 transition-colors" title="Download">
                           <Download className="w-4 h-4" />
                         </button>
-                        <button className="p-2 hover:bg-red-500/10 rounded text-red-400 transition-colors" title="Excluir">
+                        <button disabled className="opacity-50 cursor-not-allowed p-2 hover:bg-red-500/10 rounded text-red-400 transition-colors" title="Excluir">
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
@@ -181,16 +185,7 @@ export default function Arquivos() {
 
           {/* Paginação */}
           <div className="flex items-center justify-between mt-6 pt-4 border-t border-cyan-500/20">
-            <p className="text-sm text-cyan-400/60">Mostrando 1 a 6 de 6 arquivos</p>
-            <div className="flex gap-2">
-              <button className="px-3 py-1 bg-cyan-500/10 border border-cyan-500/30 rounded text-sm text-cyan-400 hover:bg-cyan-500/20 transition-all">
-                Anterior
-              </button>
-              <button className="px-3 py-1 bg-cyan-500/20 border border-cyan-400 rounded text-sm text-cyan-400">1</button>
-              <button className="px-3 py-1 bg-cyan-500/10 border border-cyan-500/30 rounded text-sm text-cyan-400 hover:bg-cyan-500/20 transition-all">
-                Próximo
-              </button>
-            </div>
+            <p className="text-sm text-cyan-400/60">Mostrando {visibleFiles.length} de {files.length} arquivos de exemplo</p>
           </div>
         </div>
       </div>
