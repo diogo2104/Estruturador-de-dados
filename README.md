@@ -27,10 +27,11 @@ Para gerar a build: `npm run build`.
 - `guidelines/`: orientações do projeto.
 - `ATTRIBUTIONS.md`: créditos de terceiros.
 
-## Origem do design
-[Protótipo original no Figma](https://www.figma.com/design/hTPiPpENn4cHq0tvdqdnkc/Intelligent-Data-Organization-Interface).
-
 ## Roadmap
 Validar persistência, importação de dados, integração real de serviços e testes antes de utilizar com informações de clientes.
 
 **Autor:** Diogo Alessandro de Paula.
+
+## Limites da demonstração
+
+O painel utiliza dados de exemplo. A busca de arquivos filtra os itens fictícios; nenhum arquivo é carregado, processado ou transmitido. O assistente demonstra a interface de comandos, sem acesso a modelos de IA. Não registre informações reais. A instalação ainda não é reproduzível: falta gerar e revisar um lockfile npm. Antes de integrar esta revisão, validar a build e os fluxos de navegação em navegador, inclusive acessibilidade e estados vazios.
