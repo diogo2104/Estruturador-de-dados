@@ -15,7 +15,7 @@ React, TypeScript, Vite, Radix UI e Recharts.
 
 ## Executar
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
@@ -34,4 +34,4 @@ Validar persistência, importação de dados, integração real de serviços e t
 
 ## Limites da demonstração
 
-O painel utiliza dados de exemplo. A busca de arquivos filtra os itens fictícios; nenhum arquivo é carregado, processado ou transmitido. O assistente demonstra a interface de comandos, sem acesso a modelos de IA. Não registre informações reais. A instalação ainda não é reproduzível: falta gerar e revisar um lockfile npm. Antes de integrar esta revisão, validar a build e os fluxos de navegação em navegador, inclusive acessibilidade e estados vazios.
+O painel utiliza dados de exemplo. A busca de arquivos filtra os itens fictícios; nenhum arquivo é carregado, processado ou transmitido. O assistente demonstra a interface de comandos, sem acesso a modelos de IA. Não registre informações reais. A branch de revisão inclui um lockfile npm v3 obtido de um manifesto idêntico (conferido por hash Git); a instalação com `npm ci` e a build integral ainda precisam ser executadas e validadas. Antes de integrar esta revisão, validar a build e os fluxos de navegação em navegador, inclusive acessibilidade e estados vazios.
