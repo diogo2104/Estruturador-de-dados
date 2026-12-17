@@ -32,5 +32,7 @@ jobs:
           node-version: '22'
       - name: Install dependencies
         run: npm ci
+      - name: Test file search
+        run: node --experimental-strip-types --test tests/fileSearch.test.mjs
       - name: Build frontend
         run: npm run build
