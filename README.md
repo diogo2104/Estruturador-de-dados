@@ -1,5 +1,11 @@
 # Estruturador de Dados
 
+**Resumo técnico:** Interface demonstrativa de organização de dados com React e TypeScript.
+
+**Para revisão de código:** [Arquitetura](docs/architecture-overview.md) · [Segurança](SECURITY.md) · [Revisão em andamento](https://github.com/diogo2104/Estruturador-de-dados/pull/3) · [CI](https://github.com/diogo2104/Estruturador-de-dados/actions)
+
+**Validação (17/12/2026):** A revisão contém lockfile npm e testes isolados de busca (4/4 registrados); build, persistência e integração de IA não homologadas. As alterações do PR não equivalem a uma versão homologada.
+
 Protótipo de interface para organização, visualização e acompanhamento de dados, desenvolvido com React e TypeScript.
 
 ## Módulos de interface
