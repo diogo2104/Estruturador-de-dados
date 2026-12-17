@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { filterFiles } from "../lib/fileSearch";
 import { Upload, FileText, FileSpreadsheet, Trash2, Download, Eye, Search } from "lucide-react";
 
 export default function Arquivos() {
@@ -15,7 +16,7 @@ export default function Arquivos() {
     { id: 6, name: "inventario_loja.xlsx", type: "Excel", size: "2.1 MB", date: "03/03/2026 13:30", status: "Processado", records: 234 },
   ];
 
-  const visibleFiles = files.filter(file => file.name.toLocaleLowerCase('pt-BR').includes(query.trim().toLocaleLowerCase('pt-BR')));
+  const visibleFiles = filterFiles(files, query);
 
   const handleDrag = (e: React.DragEvent) => {
     e.preventDefault();
